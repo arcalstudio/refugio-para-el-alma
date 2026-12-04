@@ -1,0 +1,124 @@
+
+/* ===== A SOLAS CON DIOS ===== */
+
+.espacio-oracion {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    text-align: center;
+    background: #edf3e9;
+    color: #385b40;
+    border-radius: 25px;
+    box-sizing: border-box;
+}
+
+.espacio-oracion h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #385b40;
+}
+
+.invitacion-oracion {
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.versiculo-oracion {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1.6;
+    margin-top: 35px;
+}
+
+.tiempos-oracion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto;
+}
+
+.espacio-oracion button {
+    background: #ffffff;
+    color: #385b40;
+    border: 1px solid #a7bba0;
+    border-radius: 25px;
+    padding: 12px 20px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.espacio-oracion button:hover {
+    background: #d4e4ce;
+    transform: translateY(-3px);
+}
+
+.tiempos-oracion button.activo {
+    background: #385b40;
+    color: white;
+}
+
+/* Reloj circular */
+
+#reloj-oracion {
+    width: 200px;
+    height: 200px;
+    margin: 35px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #c5a46d;
+    border-radius: 50%;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-variant-numeric: tabular-nums;
+    background: #faf7ef;
+    color: #385b40;
+    box-shadow: 0 0 25px rgba(197, 164, 109, 0.2);
+}
+
+#iniciar-oracion {
+    background: #385b40;
+    color: white;
+}
+
+#iniciar-oracion:hover {
+    background: #527d59;
+}
+
+#mensaje-oracion {
+    margin-top: 30px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .espacio-oracion button {
+        transition: none;
+    }
+
+    .espacio-oracion button:hover {
+        transform: none;
+    }
+}
+/* ===== PAISAJE DE ORACIÓN ===== */
+
+.paisaje-oracion {
+    margin: 0 auto 30px;
+    max-width: 680px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(56, 91, 64, 0.18);
+}
+
+.paisaje-oracion img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+body.modo-noche .paisaje-oracion {
+    box-shadow: 0 10px 35px rgba(197, 164, 109, 0.18);
+}

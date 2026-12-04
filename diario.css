@@ -1,0 +1,20 @@
+/* Diario personal: solo afecta la vista Inicio. */
+#vista-inicio .diario-acciones {display:flex; flex-wrap:wrap; gap:9px; align-items:center;}
+#vista-inicio .diario-acciones button, #diario-personal button { font:inherit; border-radius:12px; padding:9px 15px; cursor:pointer; border:1px solid #42664d; }
+#vista-inicio .diario-primario { background:#42664d; color:white; }
+#vista-inicio .diario-secundario, #diario-personal button { background:#f8faf6; color:#385b45; }
+#vista-inicio .diario-acciones button:focus-visible, #diario-personal button:focus-visible {outline:2px solid #a78b4c; outline-offset:3px;}
+#vista-inicio .diario-acciones button:disabled, #diario-personal button:disabled {opacity:.55;cursor:not-allowed;}
+#diario-estado {min-height:1.4em; color:#385b45; font-size:.95em;}
+#diario-personal {box-sizing:border-box; margin:26px 0; background:#f7f9f3; padding:clamp(16px,5vw,28px); border-radius:20px; box-shadow:0 4px 15px #34443a12;}
+#diario-personal h2 {margin-top:0;}
+#diario-personal .diario-intro {line-height:1.6;}
+#diario-personal .diario-privacidad {font-size:.86em;line-height:1.5; color:#526a57; border-left:3px solid #94ab95; padding-left:12px;}
+#diario-lista {list-style:none; padding:0; margin:18px 0 0; display:grid;gap:12px;}
+#diario-lista li {background:#fff; border:1px solid #dce7da; border-radius:14px; padding:14px; min-width:0;}
+#diario-lista time {font-size:.9em; font-weight:bold; color:#42664d;}
+#diario-lista p {white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; margin:9px 0;}
+#diario-lista .diario-botones {display:flex;gap:8px;flex-wrap:wrap;}
+#diario-lista .diario-eliminar {color:#8b4540; border-color:#d3b4af;}
+#diario-vacio[hidden] {display:none;}
+@media print {#diario-personal,#diario-estado,#vista-inicio .diario-acciones {display:none!important;}}

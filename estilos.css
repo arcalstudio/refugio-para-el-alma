@@ -1,0 +1,1011 @@
+    /* Verde de los títulos y las referencias bíblicas */
+:root {
+  --verde-refugio: #42664d;
+  --radio-refugio: 12px;
+}
+        body {
+            background-color: #edf4ee;
+            color: #34443a;
+            padding: 24px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        h1 {
+  text-align: center;
+}
+        h2 {
+color: var(--verde-refugio);
+}
+    .oracion {
+  background-color: white;
+  padding: 16px;
+  line-height: 1.6;
+  border-radius: var(--radio-refugio);
+}
+        img {
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--radio-refugio);
+  max-width: 100%;
+height: auto;
+}
+        .pie-foto {
+  text-align: center;
+  font-style: italic;
+  margin-top: 8px;
+}
+        summary {
+  padding: 8px;
+ cursor: url("pajarito.png") 1 1, pointer;
+ /* Suaviza el cambio de color al entrar y salir el gorrión */
+transition: background-color 1s ease;
+}
+        #gorrion-cursor {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+#gorrion-cursor[hidden] {
+  display: none;
+}
+        summary .cerrar {
+  display: none;
+}
+
+details[open] summary .leer {
+  display: none;
+}
+
+details[open] summary .cerrar {
+  display: inline;
+}
+        details > p {
+  border-left: 3px solid var(--verde-refugio);
+  padding-left: 12px;
+}
+       /* Fondo verde al pasar el gorrión sobre el versículo */
+summary:hover {
+  background-color: #dce9dd;
+  border-radius: 8px;
+}
+        /* Resalta el versículo al navegar con el teclado */
+summary:focus-visible, a:focus-visible {
+  outline: 2px solid var(--verde-refugio);
+  outline-offset: 3px;
+}
+        /* Referencia bíblica al final del versículo */
+.referencia {
+  font-size: 0.9em;
+  color: var(--verde-refugio);
+}
+/* Espacio para escribir una reflexión */
+#reflexion {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--verde-refugio);
+  border-radius: var(--radio-refugio);
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+}
+/* Resalta el recuadro mientras escribes */
+#reflexion:focus {
+  outline: 2px solid var(--verde-refugio);
+  outline-offset: 2px;
+}
+/* Contador debajo del recuadro de reflexión */
+.contador-reflexion {
+  text-align: right;
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+/* Despedida al pie de la página */
+footer {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--verde-refugio);
+}
+/* Enlace para volver al título */
+a {
+  color: var(--verde-refugio);
+  text-underline-offset: 3px;
+}
+/* Resalta el enlace cuando el puntero está encima */
+a:hover {
+  text-decoration-thickness: 2px;
+}
+/* Regreso suave al título */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+/* Estos elementos se ocultan al imprimir */
+@media print {
+  #imprimir,
+  #enlace-reflexion,
+  .contador-reflexion,
+  footer a {
+    display: none;
+  }
+}
+#reflexion-impresa {
+  display: none;
+}
+
+@media print {
+  #reflexion {
+    display: none;
+  }
+
+  #reflexion-impresa {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+/* En la hoja se lee el salmo completo */
+@media print {
+  details summary {
+    display: none;
+  }
+}
+/* Fecha que aparece en la reflexión impresa */
+#fecha-reflexion {
+  display: none;
+}
+
+@media print {
+  #fecha-reflexion {
+    display: block;
+    color: var(--verde-refugio);
+    font-size: 0.9em;
+  }
+}
+/* Botón para imprimir la reflexión */
+#imprimir {
+  background-color: var(--verde-refugio);
+  color: white;
+  font: inherit;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radio-refugio);
+  cursor: pointer;
+}
+/* Cada parte del título llega desde una dirección */
+@keyframes reunir-titulo {
+  from {
+    opacity: 0;
+    transform: translate(var(--desde-x), var(--desde-y));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #inicio span {
+    display: inline-block;
+    animation: reunir-titulo 1.6s ease-out;
+  }
+
+  /* Refugio entra desde la izquierda */
+  #inicio span:nth-child(1) {
+    --desde-x: -150px;
+    --desde-y: 0px;
+  }
+
+  /* para baja desde arriba */
+  #inicio span:nth-child(2) {
+    --desde-x: 0px;
+    --desde-y: 150px;
+  }
+
+  /* el alma entra desde la derecha */
+  #inicio span:nth-child(3) {
+    --desde-x: 150px;
+    --desde-y: 0px;
+  }
+}
+.frase-bienvenida {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: aparecerFrase 2s ease forwards;
+    animation-delay: 2s;
+}
+
+@keyframes aparecerFrase {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.imagen-principal {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+.refugio-frases {
+    background-color: #e8efe4;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 500px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+#frase-alma {
+    font-size: 20px;
+    font-style: italic;
+    color: #365540;
+    min-height: 80px;
+}
+
+.refugio-frases button {
+    background-color: #52735a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.refugio-frases button:hover {
+    background-color: #365540;
+}
+.momento-dios {
+    background-color: #f4f6ef;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.momento-dios h2 {
+    color: #365540;
+}
+
+#versiculo-dia {
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #365540;
+}
+
+#referencia-biblica {
+    font-size: 15px;
+    color: #788b72;
+    font-weight: bold;
+}
+
+#reflexion-dia {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #4b5e4b;
+}
+
+.momento-dios hr {
+    border: none;
+    height: 1px;
+    background-color: #d3dfce;
+    margin: 25px 0;
+}
+#seleccionar-dia {
+    padding: 10px 20px;
+    border: 1px solid #a8bba3;
+    border-radius: 12px;
+    background-color: #e8efe4;
+    color: #365540;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 15px;
+}
+img[src="bosque.jpg"] {
+    width: 440px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+#contador-visitas {
+    text-align: center;
+    padding: 20px;
+    color: var(--verde-refugio);
+    font-size: 16px;
+}
+
+/* Menú de navegación del Refugio */
+
+.menu-refugio {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 10px;
+    flex-wrap: wrap;
+}
+
+.menu-refugio a {
+    background-color: #e4ede1;
+    color: #385b45;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu-refugio a:hover,
+.menu-refugio a[aria-current="page"] {
+    background-color: #385b45;
+    color: white;
+}
+
+/* Luz dorada para el título */
+
+h1#inicio {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    isolation: isolate;
+}
+
+h1#inicio::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -35%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 225, 140, 0.4),
+        rgba(255, 255, 220, 0.95),
+        rgba(255, 225, 140, 0.4),
+        transparent
+    );
+    filter: blur(7px);
+    transform: skewX(-20deg);
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+h1#inicio.destello::after {
+    animation: rayo-dorado 1.6s ease-in-out forwards;
+}
+
+h1#inicio.destello {
+    animation: brillo-dorado 1.6s ease-in-out;
+}
+
+@keyframes rayo-dorado {
+    0% {
+        left: -35%;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        left: 110%;
+        opacity: 0;
+    }
+}
+
+@keyframes brillo-dorado {
+    0%, 100% {
+        text-shadow: none;
+    }
+    50% {
+        text-shadow:
+            0 0 12px rgba(255, 235, 170, 0.9),
+            0 0 25px rgba(255, 200, 100, 0.6);
+    }
+}
+
+
+/* Título palabra por palabra */
+
+#inicio span {
+    display: inline-block;
+    animation: reunir-titulo 0.75s ease-out both;
+}
+
+#inicio span:nth-child(1) {
+    --desde-x: -35px;
+    --desde-y: 0px;
+    animation-delay: 0.15s;
+}
+
+#inicio span:nth-child(2) {
+    --desde-x: 0px;
+    --desde-y: -30px;
+    animation-delay: 0.95s;
+}
+
+#inicio span:nth-child(3) {
+    --desde-x: 0px;
+    --desde-y: 30px;
+    animation-delay: 1.75s;
+}
+
+#inicio span:nth-child(4) {
+    --desde-x: 35px;
+    --desde-y: 0px;
+    animation-delay: 2.55s;
+}
+
+/* Mostrar el menú al entrar en Inicio */
+
+h1#inicio {
+    scroll-margin-top: 100vh;
+}
+
+
+/* ===== ESTADO DE ÁNIMO ===== */
+
+.estado-animo {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #edf3e9;
+    border-radius: 20px;
+    color: #385b40;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.estado-animo h2 {
+    color: #385b40;
+    margin-bottom: 15px;
+}
+
+.emociones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.emociones button {
+    background: #ffffff;
+    color: #385b40;
+    border: 1px solid #c8d9c3;
+    border-radius: 12px;
+    padding: 15px 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.emociones button:hover {
+    background: #d4e4ce;
+    transform: translateY(-3px);
+}
+
+.emociones button.activo {
+    background: #385b40;
+    color: white;
+}
+
+#mensaje-emocional {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+#versiculo-emocion {
+    font-style: italic;
+    font-size: 20px;
+}
+
+#referencia-emocion {
+    color: #71866b;
+    font-weight: bold;
+}
+
+#oracion-emocion {
+    font-style: italic;
+    color: #385b40;
+}
+
+@media (max-width: 480px) {
+    .estado-animo {
+        padding: 15px;
+    }
+
+    #mensaje-emocional {
+        padding: 15px;
+    }
+
+    .emociones button {
+        font-size: 14px;
+    }
+}
+
+
+/* Animación de los mensajes emocionales */
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#mensaje-emocional.aparecer {
+    animation: aparecerMensaje 1s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mensaje-emocional.aparecer {
+        animation: none;
+    }
+}
+
+
+/* Botón Amén y bendición final */
+
+#boton-amen {
+    background: #385b40;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 35px;
+    margin-top: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+#boton-amen:hover {
+    background: #527d59;
+    transform: translateY(-3px);
+}
+
+#bendicion-final {
+    margin-top: 25px;
+    padding: 18px;
+    background: #edf3e9;
+    border-radius: 12px;
+    color: #385b40;
+    font-style: italic;
+    animation: aparecerMensaje 1.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bendicion-final {
+        animation: none;
+    }
+}
+
+
+/* Emblema oficial de Refugio para el alma */
+
+.emblema-refugio {
+    text-align: center;
+    margin: 25px auto;
+    animation: aparecerEmblema 2s ease-out;
+}
+
+.emblema-refugio img {
+    display: block;
+    width: 280px;
+    max-width: 85%;
+    height: auto;
+    margin: auto;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(56, 91, 64, 0.18);
+    transition: transform 0.6s ease;
+}
+
+.emblema-refugio img:hover {
+    transform: scale(1.04);
+}
+
+@keyframes aparecerEmblema {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .emblema-refugio {
+        animation: none;
+    }
+
+    .emblema-refugio img {
+        transition: none;
+    }
+
+    .emblema-refugio img:hover {
+        transform: none;
+    }
+}
+
+
+
+/* ===== EMBLEMA CON GORRIÓN INDEPENDIENTE ===== */
+
+.emblema-refugio {
+    position: relative;
+    width: 280px;
+    max-width: 85%;
+    margin: 25px auto;
+}
+
+.emblema-refugio .emblema-fondo {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    border-radius: 50%;
+    transform: none;
+}
+
+.emblema-refugio .gorrion-emblema {
+    position: absolute;
+    width: 30%;
+    left: 13%;
+    top: 26.5%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    pointer-events: none;
+    transform: none;
+    animation: llegadaGorrion 2.4s ease-out both;
+}
+
+@keyframes llegadaGorrion {
+    0% {
+        opacity: 0;
+        transform: translate(-180%, -100%);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    60% {
+        transform: translate(-30%, -25%);
+    }
+
+    85% {
+        transform: translate(0, -5%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .emblema-refugio .gorrion-emblema {
+        display: none;
+    }
+
+    .emblema-refugio .emblema-fondo {
+        content: url("imagenes/logo-refugio.png");
+    }
+}
+/* REFLEXIÓN DEL DÍA */
+
+.reflexion-diaria {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 35px 25px;
+    background: #f1f3e9;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    color: #405445;
+}
+
+.etiqueta-reflexion {
+    color: #597451;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#titulo-reflexion {
+    color: #304b37;
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+#versiculo-reflexion {
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+#referencia-reflexion {
+    color: #967746;
+    font-weight: bold;
+}
+
+.separador-reflexion {
+    width: 60px;
+    height: 2px;
+    background: #c5a46d;
+    margin: 25px auto;
+}
+
+#texto-reflexion {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.mensaje-reflexion {
+    display: block;
+    margin-top: 25px;
+    font-style: italic;
+    color: #597451;
+}
+
+/* Mejorar la lectura en modo oscuro */
+
+body.modo-noche .etiqueta-reflexion {
+    color: #c4dfb8;
+}
+
+body.modo-noche #titulo-reflexion {
+    color: #f5e6c8;
+}
+
+body.modo-noche #versiculo-reflexion {
+    color: #e5eae2;
+}
+
+
+body.modo-noche .mensaje-reflexion {
+    color: #b8d4ad;
+}
+
+/* ===== DIARIO PERSONAL - MODO OSCURO ===== */
+
+body.modo-noche #diario-personal {
+    background: #24382e;
+    color: #e1e8df;
+}
+
+/* Título del diario */
+
+body.modo-noche #diario-titulo {
+    color: #f5e6c8;
+}
+
+/* Introducción */
+
+body.modo-noche .diario-intro {
+    color: #dce8d9;
+}
+
+/* Aviso de privacidad */
+
+body.modo-noche .diario-privacidad {
+    color: #b8d4ad;
+    border-left-color: #8da887;
+}
+
+/* Diario vacío */
+
+body.modo-noche #diario-vacio {
+    color: #b8d4ad;
+}
+
+/* Reflexiones guardadas */
+
+body.modo-noche #diario-lista li {
+    background: #192b22;
+    color: #e1e8df;
+    border-color: #405b49;
+}
+
+body.modo-noche #diario-lista li p {
+    color: #e1e8df;
+}
+
+/* Botones del diario */
+
+body.modo-noche #diario-personal button {
+    background: #304b3b;
+    color: #e1e8df;
+    border-color: #8da887;
+}
+
+body.modo-noche #diario-personal button:hover {
+    background: #42664d;
+}
+/* Mejorar contraste del diario en modo oscuro */
+
+body.modo-noche #diario-personal .diario-privacidad {
+    color: #b8d4ad;
+}
+
+body.modo-noche #diario-personal p.diario-privacidad {
+    color: #b8d4ad;
+}
+
+body.modo-noche #diario-lista time,
+body.modo-noche #diario-lista strong {
+    color: #e0d2b4;
+}
+
+/* Una palabra para tu alma - Modo oscuro */
+
+body.modo-noche #frase-alma {
+    color: #dce8d9;
+}
+/* ===== UN MOMENTO CON DIOS - MODO OSCURO ===== */
+
+body.modo-noche #versiculo-dia {
+    color: #e1e8df;
+}
+
+body.modo-noche #referencia-biblica {
+    color: #c5a46d;
+}
+
+body.modo-noche #reflexion-dia {
+    color: #dce8d9;
+}
+
+body.modo-noche .momento-dios hr {
+    background-color: #526b59;
+}
+
+body.modo-noche #seleccionar-dia {
+    background-color: #304b3b;
+    color: #e1e8df;
+    border-color: #8da887;
+}
+/* ===== ORACIÓN DEL DÍA - MODO OSCURO ===== */
+
+body.modo-noche .oracion {
+    background-color: #24382e;
+    color: #e1e8df;
+}
+
+/* Recuadro para escribir la reflexión */
+
+body.modo-noche #reflexion {
+    background-color: #192b22;
+    color: #e1e8df;
+    border-color: #8da887;
+}
+
+body.modo-noche #reflexion::placeholder {
+    color: #a8c29f;
+}
+
+/* ¿Cómo se encuentra tu corazón hoy? */
+
+.estado-corazon {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 35px 20px;
+    text-align: center;
+    background: #f3f6ef;
+    border-radius: 24px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.estado-corazon h2 {
+    color: var(--verde-refugio, #45634a);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.opciones-corazon {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.opciones-corazon button {
+    background: #ffffff;
+    color: #45634a;
+    border: 1px solid #c8d8c3;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.opciones-corazon button:hover {
+    background: #45634a;
+    color: white;
+    transform: translateY(-3px);
+}
+
+#mensaje-corazon {
+    margin-top: 25px;
+    font-size: 19px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+@keyframes aparecerReflexion {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reflexion-animada {
+    animation: aparecerReflexion 1.5s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reflexion-animada {
+        animation: none;
+    }
+}
+
+/* Emoción seleccionada - Modo claro */
+
+.opciones-corazon button.activo {
+    background: #45634a;
+    color: white;
+    border-color: #45634a;
+    box-shadow: 0 0 15px rgba(69, 99, 74, 0.3);
+}
+
+/* Emoción seleccionada - Modo nocturno */
+
+body.modo-noche .opciones-corazon button.activo {
+    background: #c5a46d;
+    color: #202a26;
+    border-color: #c5a46d;
+    box-shadow: 0 0 15px rgba(197, 164, 109, 0.3);
+}

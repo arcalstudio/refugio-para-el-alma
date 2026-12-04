@@ -1,0 +1,204 @@
+/* ===== MODO NOCTURNO ===== */
+
+#modo-nocturno {
+    background: #edf3e9;
+    border: 1px solid #a7bba0;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+#modo-nocturno:hover {
+    transform: rotate(15deg);
+}
+
+/* Fondo nocturno */
+
+body.modo-noche {
+    background: #14251e;
+    color: #dce5d8;
+}
+
+body.modo-noche h1,
+body.modo-noche h2,
+body.modo-noche h3 {
+    color: #e8dfc5;
+}
+
+body.modo-noche p,
+body.modo-noche label,
+body.modo-noche summary {
+    color: #dce5d8;
+}
+
+body.modo-noche a {
+    color: #b9d4b0;
+}
+
+/* Menú nocturno */
+
+body.modo-noche .menu-refugio {
+    background: #1c3026;
+}
+
+body.modo-noche .menu-refugio a {
+    background: #304a3c;
+    color: #e8dfc5;
+}
+
+/* Secciones */
+
+body.modo-noche section,
+body.modo-noche .estado-animo,
+body.modo-noche .tarjeta,
+body.modo-noche #mensaje-emocional {
+    background: #243c30;
+    color: #dce5d8;
+}
+
+/* Botones de emociones */
+
+body.modo-noche .emociones button {
+    background: #304a3c;
+    color: #e8dfc5;
+    border-color: #527d59;
+}
+
+body.modo-noche .emociones button.activo {
+    background: #71866b;
+    color: #ffffff;
+}
+
+/* Diario personal */
+
+body.modo-noche textarea,
+body.modo-noche select {
+    background: #192d23;
+    color: #e8dfc5;
+    border-color: #527d59;
+}
+
+/* Bendición y emblema */
+
+body.modo-noche #bendicion-final {
+    background: #304a3c;
+    color: #e8dfc5;
+}
+
+body.modo-noche .emblema-refugio .emblema-fondo {
+    box-shadow: 0 0 30px rgba(197, 164, 109, 0.2);
+}
+
+body.modo-noche .emblema-refugio .gorrion-emblema {
+    box-shadow: none;
+}
+
+body.modo-noche #modo-nocturno {
+    background: #304a3c;
+    border-color: #71866b;
+}
+
+/* Transición suave */
+
+body {
+    transition: background-color 0.6s, color 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    #modo-nocturno {
+        transition: none;
+    }
+}
+
+/* Refinamiento del menú nocturno */
+
+body.modo-noche #menu-refugio {
+    background: transparent;
+}
+
+body.modo-noche #menu-refugio a {
+    background: #243c30;
+    color: #e8dfc5;
+}
+
+body.modo-noche #menu-refugio a[aria-current="page"] {
+    background: #527d59;
+    color: #ffffff;
+}
+
+body.modo-noche #menu-refugio a:hover {
+    background: #385b40;
+    color: #ffffff;
+}
+
+
+/* Favoritas en modo nocturno */
+
+body.modo-noche .boton-favorito {
+    background: #304a3c;
+    color: #e8dfc5;
+    border-color: #71866b;
+}
+
+body.modo-noche .boton-favorito:hover {
+    background: #385b40;
+}
+
+body.modo-noche .boton-favorito.activo {
+    background: #573039;
+    color: #ffc5cd;
+    border-color: #a96370;
+}
+
+
+/* Filtro de favoritas en modo nocturno */
+
+body.modo-noche .filtro-boton {
+    background: #243c30;
+    color: #e8dfc5;
+    border-color: #71866b;
+}
+
+body.modo-noche .filtro-boton:hover {
+    background: #385b40;
+}
+
+body.modo-noche .filtro-boton.activo {
+    background: #527d59;
+    color: white;
+}
+
+body.modo-noche #favoritas-vacias {
+    color: #b9d4b0;
+}
+
+/* A solas con Dios - Modo nocturno */
+
+body.modo-noche .espacio-oracion {
+    background: #1c3026;
+    color: #e8dfc5;
+}
+
+body.modo-noche #reloj-oracion {
+    background: #14251e;
+    color: #e8dfc5;
+    border-color: #c5a46d;
+    box-shadow: 0 0 35px rgba(197, 164, 109, 0.2);
+}
+
+body.modo-noche .espacio-oracion button {
+    background: #304a3c;
+    color: #e8dfc5;
+    border-color: #71866b;
+}
+
+body.modo-noche .espacio-oracion button:hover,
+body.modo-noche .tiempos-oracion button.activo,
+body.modo-noche #iniciar-oracion {
+    background: #527d59;
+    color: white;
+}

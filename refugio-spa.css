@@ -1,0 +1,15 @@
+/* Estas reglas siempre están activas. Las hojas de cada vista se alternan. */
+.vista-refugio[hidden], #reproductor-global[hidden] { display: none !important; }
+#menu-refugio { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; padding:20px 10px; max-width:930px; margin:auto; }
+#menu-refugio a { background:#e4ede1; color:#385b45; font:bold 15px Georgia,serif; text-decoration:none; padding:12px 18px; border-radius:30px; transition:background-color .3s,color .3s; }
+#menu-refugio a:hover, #menu-refugio a[aria-current="page"] { background:#385b45; color:white; }
+#menu-refugio a:focus-visible, #ir-reproductor:focus-visible, #audio-refugio:focus-visible { outline:2px solid #ae945b; outline-offset:3px; }
+body.reproductor-activo { padding-bottom:calc(140px + env(safe-area-inset-bottom, 0px)); }
+#reproductor-global { box-sizing:border-box; position:fixed; z-index:900; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,680px); padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-radius:18px 18px 0 0; color:#fff5df; background:#294a38; box-shadow:0 -4px 22px #182b2455; font:14px/1.4 Arial,sans-serif; }
+#reproductor-global .audio-cabecera { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+#estado-audio { color:#d9e6d5; font-size:12px; }
+#audio-refugio { display:block; width:100%; max-width:none; height:48px; margin:7px 0 0; }
+#ir-reproductor { display:inline-block; width:auto; height:auto; padding:10px 18px; background:#385b45; color:white; font:600 14px Arial,sans-serif; border:0; border-radius:25px; cursor:pointer; margin-top:10px; }
+@media(max-width:480px) { #menu-refugio { gap:6px; } #menu-refugio a {font-size:13px;padding:9px 12px;} }
+@media print { #reproductor-global, #menu-refugio {display:none !important;} body.reproductor-activo{padding-bottom:24px;} }
+@media(prefers-reduced-motion:reduce) { #vista-inicio #inicio span, #vista-inicio .frase-bienvenida { animation:none; opacity:1; transform:none; } #vista-inicio #inicio.destello, #vista-inicio #inicio.destello::after {animation:none;} }

@@ -1,6 +1,6 @@
 (() => {
     'use strict';
-    const vistas = ['inicio', 'reflexiones', 'musica', 'oracion'];
+    const vistas = ['inicio', 'reflexiones', 'musica', 'oracion', 'promesas'];
     const audio = document.getElementById('audio-refugio');
     const reproductor = document.getElementById('reproductor-global');
     const estado = document.getElementById('estado-audio');
@@ -71,6 +71,7 @@ function vistaDe(ruta) {
     if (ruta === 'reflexiones' || ruta === 'fuerza-para-seguir') return 'reflexiones';
     if (ruta === 'musica' || ruta === 'levantate-una-vez-mas') return 'musica';
     if (ruta === 'oracion') return 'oracion';
+    if (ruta === 'promesas') return 'promesas';
 
     return 'inicio';
 }
@@ -106,11 +107,12 @@ for (const vista of vistas) {
             });
 
 document.title = ({
-    inicio: 'Refugio para el alma',
-    reflexiones: 'Reflexiones | Refugio para el alma',
-    musica: 'Música para el alma | Refugio para el alma',
-    oracion: 'A solas con Dios | Refugio para el alma'
-})[nuevaVista];
+     inicio: 'Refugio para el alma',
+     reflexiones: 'Reflexiones | Refugio para el alma',
+     musica: 'Música para el alma | Refugio para el alma',
+     oracion: 'A solas con Dios | Refugio para el alma',
+     promesas: 'Promesas de Dios | Refugio para el alma'
+ })[nuevaVista];
 
 if (nuevaVista === 'musica') iniciarMusica();
 
@@ -169,9 +171,13 @@ vistaActual = nuevaVista;
             const visitaRegistrada = sessionStorage.getItem('refugio-visita-registrada') === 'si';
             const respuesta = await fetch(URL_API, {
                 method: visitaRegistrada ? 'GET' : 'POST',
-                headers: {'Content-Type':'application/json'},
-                ...(!visitaRegistrada ? {body:JSON.stringify({sessionId})} : {}),
-                cache:'no-store'
+                headers: visitaRegistrada
+                    ? {}
+                    : {'Content-Type': 'application/json'},
+                ...(!visitaRegistrada
+                    ? {body: JSON.stringify({sessionId})}
+                    : {}),
+                cache: 'no-store'
             });
             if (!respuesta.ok) throw new Error('Error al consultar visitas');
             const datos = await respuesta.json();

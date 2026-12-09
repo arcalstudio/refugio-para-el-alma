@@ -110,7 +110,7 @@
         const datos = tarjetas.map(tarjeta => {
             const favorito = tarjeta.querySelector("[data-favorito]");
             const clave = favorito ? favorito.dataset.favorito : tarjeta.id;
-            const temas = categorias[clave] || [];
+            const temas = categorias[clave] || (tarjeta.dataset.categorias || '').split(',').map(t => t.trim()).filter(t => etiquetas[t]);
             const textos = Array.from(tarjeta.querySelectorAll(".contenido h2, .contenido h3, .contenido p"))
                 .map(el => el.textContent).join(" ");
             return { tarjeta, temas, texto: normalizar(textos + " " + temas.map(t => etiquetas[t]).join(" ")) };

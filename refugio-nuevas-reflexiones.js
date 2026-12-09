@@ -313,7 +313,7 @@
       if (document.getElementById(id)) continue;
       const articulo = crear("article", "tarjeta refugio-nueva"); articulo.id = id;
       articulo.dataset.categorias = r.temas.join(",");
-      const img = crear("img"); img.src = new URL("imagenes/reflexiones-08-dic/" + r.imagen, base).href;
+      const img = crear("img"); img.src = new URL("imagenes/" + r.imagen, base).href;
       img.alt = "Ilustración de " + r.titulo; img.loading = "lazy"; img.decoding = "async";
       articulo.append(img);
       const contenido = crear("div", "contenido");

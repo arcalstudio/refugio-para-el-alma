@@ -7,6 +7,23 @@
   const base = script && script.src ? new URL(".", script.src) : new URL(".", document.baseURI);
   const reflexiones = [
   {
+    "id": "el-rio-de-la-vida",
+    "titulo": "El río de la vida",
+    "frase": "No puedes cruzar el mismo río dos veces, porque ni el río es el mismo ni tú eres el mismo.",
+    "cita": "Eclesiastés 3:1",
+    "versiculo": "Todo tiene su tiempo, y cada cosa bajo el cielo tiene su momento.",
+    "reflexion": "Esta frase, atribuida a Heráclito, nos recuerda que el tiempo transforma todo, incluso aquello que creemos que permanece. Volver al mismo lugar no significa volver al mismo instante de nuestra vida. No podemos regresar al ayer, pero podemos agradecer lo vivido, aprender de ello y abrazar con esperanza lo que Dios tiene preparado para nosotros.",
+    "historia": "Un viajero regresa años después al río que cruzaba de niño. Reconoce sus orillas, pero el agua ya es otra y él lleva consigo una historia distinta. Se detiene, agradece sus recuerdos y continúa su camino.",
+    "aliento": "No necesitas recuperar el pasado para encontrar paz. Dios también puede acompañarte en esta nueva etapa de tu vida.",
+    "temas": [
+      "esperanza",
+      "paz",
+      "gratitud",
+      "fe"
+    ],
+    "imagen": "interprete-del-alma.webp"
+  },
+  {
     "id": "no-bajes-la-guardia",
     "titulo": "No bajes la guardia",
     "frase": "Cuando el mal no logra detenerte ni vencerte, intenta distraerte. Y cuando consigue que bajes la guardia y creas que todo está bien, aprovecha ese momento para atraparte.",

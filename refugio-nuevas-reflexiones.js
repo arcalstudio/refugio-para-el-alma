@@ -7,6 +7,22 @@
   const base = script && script.src ? new URL(".", script.src) : new URL(".", document.baseURI);
   const reflexiones = [
   {
+    "id": "la-belleza-que-permanece",
+    "titulo": "La belleza que permanece",
+    "frase": "La belleza atrae, pero la forma de ser enamora; y son los valores los que hacen que el amor permanezca.",
+    "cita": "1 Samuel 16:7",
+    "versiculo": "Las personas miran la apariencia exterior, pero Dios mira el corazón.",
+    "reflexion": "Es natural sentir admiración por la belleza exterior y tener nuestros propios gustos. Sin embargo, una apariencia no revela por sí sola el corazón de una persona. La bondad, el respeto, la honestidad y la manera en que nos cuidamos mutuamente son los cimientos de un amor que puede crecer con el tiempo. Aprendamos a mirar más allá de lo visible, con la misma dignidad y el mismo respeto que deseamos recibir.",
+    "historia": "Dos personas pasean por un jardín. Al principio admiran la belleza de las flores, pero con el paso de las estaciones descubren que son la paciencia y el cuidado de sus raíces los que permiten que el jardín vuelva a florecer.",
+    "aliento": "No olvides que tu valor va mucho más allá de tu apariencia. Que tus acciones reflejen la belleza de tu corazón y que el amor que construyas nazca del respeto mutuo.",
+    "temas": [
+      "amor",
+      "fe",
+      "gratitud"
+    ],
+    "imagen": "amar-no-es-poseer.webp"
+  },
+  {
     "id": "el-rio-de-la-vida",
     "titulo": "El río de la vida",
     "frase": "No puedes cruzar el mismo río dos veces, porque ni el río es el mismo ni tú eres el mismo.",

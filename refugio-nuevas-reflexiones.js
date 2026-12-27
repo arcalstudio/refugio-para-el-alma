@@ -7,6 +7,24 @@
   const base = script && script.src ? new URL(".", script.src) : new URL(".", document.baseURI);
   const reflexiones = [
   {
+    "id": "conocer-el-cielo-o-conocer-a-dios",
+    "titulo": "Conocer el cielo o conocer a Dios",
+    "frase": "¿Cuánto tiempo dedicamos a conocer el cielo y cuánto a conocer a quien lo creó?",
+    "cita": "Juan 17:3",
+    "versiculo": "«Y esta es la vida eterna: que te conozcan a ti, el único Dios verdadero, y a Jesucristo, a quien has enviado».",
+    "literal": true,
+    "reflexion": "Me detuve a contemplar las maravillas que Dios ha preparado para quienes le aman. Las calles de oro, las puertas de perla, las piedras preciosas, el río de la vida y aquella ciudad de dimensiones inimaginables.\n\nMientras más descubría, más preguntas surgían en mi corazón.\n\n¿Cómo será vivir allí? ¿Reconoceremos a nuestros seres queridos? ¿Qué haremos durante toda la eternidad?\n\nHasta que comprendí que había una pregunta mucho más importante que todas las anteriores.\n\n¿Realmente conozco a Dios o solamente conozco lo que ha preparado para mí?\n\nPodemos conocer las dimensiones de la Nueva Jerusalén, memorizar sus características y maravillarnos con sus promesas, pero también debemos dedicar tiempo a conocer a Jesús, escuchar su palabra y vivir conforme a su voluntad.\n\nPorque la mayor belleza del cielo será poder contemplar el rostro de aquel que tanto nos amó.",
+    "historia": "Un joven soñaba con la hermosa casa que su padre estaba construyendo para él.\n\nCada día contemplaba los planos, imaginaba los jardines, recorría las habitaciones con su imaginación y se preguntaba cuánto faltaría para poder habitarla.\n\nUna tarde decidió visitar a su padre mientras trabajaba. Al acercarse, observó sus manos lastimadas, su rostro cansado y su ropa cubierta de polvo.\n\nPor primera vez se detuvo a pensar en las madrugadas, los días bajo el sol, las noches de cansancio y todas aquellas cosas a las que su padre había renunciado para construirle aquel hogar.\n\nMiró nuevamente la casa y después miró a su padre.\n\nSus ojos se llenaron de lágrimas.\n\nDurante tanto tiempo se había maravillado con lo que su padre estaba preparando para él, que había olvidado detenerse a contemplar cuánto le había costado hacerlo.\n\nDejó los planos a un lado, se acercó a él y lo abrazó.\n\n—Papá, hoy no vine a preguntarte cuándo estará lista la casa. Hoy quiero quedarme contigo.",
+    "aliento": "«De nada serviría conocer cada detalle del cielo si descuidamos nuestra relación con quien nos amó primero y nos abrió sus puertas».",
+    "temas": [
+      "fe",
+      "amor",
+      "esperanza",
+      "gratitud"
+    ],
+    "imagen": "conocer-el-cielo.webp"
+  },
+  {
     "id": "un-mundo-tan-grande",
     "titulo": "Un mundo tan grande",
     "frase": "En la casa de mi Padre hay muchas moradas…",
@@ -382,9 +400,9 @@
       const resumen = crear("summary", "rfc-resumen", "📖 Leer reflexión completa");
       const cuerpo = crear("div", "rfc-cuerpo");
       const versiculo = seccion("📖 " + r.cita, r.versiculo, "rfc-versiculo");
-      versiculo.append(crear("small", "rfc-nota", "Pasaje expresado en palabras sencillas."));
-      cuerpo.append(versiculo, seccion("🕊️ Reflexión", r.reflexion), seccion("🌱 Una pequeña ilustración", r.historia), seccion("♡ Una palabra de aliento", r.aliento, "rfc-aliento"));
-      detalles.append(resumen, cuerpo); detalles.addEventListener("toggle", () => { resumen.textContent = detalles.open ? "Cerrar reflexión" : "📖 Leer reflexión completa"; });
+      if (!r.literal) versiculo.append(crear("small", "rfc-nota", "Pasaje expresado en palabras sencillas."));
+      cuerpo.append(versiculo, seccion("🕊️ Reflexión", r.reflexion), seccion(r.literal ? "🌱 Una pequeña historia" : "🌱 Una pequeña ilustración", r.historia), seccion("♡ Una palabra de aliento", r.aliento, "rfc-aliento"));
+      if (r.literal) cuerpo.querySelectorAll("p").forEach(p => { p.style.whiteSpace = "pre-line"; if (p.textContent === r.aliento) p.style.fontWeight = "bold"; if (p.textContent === r.reflexion) { const pregunta = r.reflexion.split(String.fromCharCode(10)).find(t => t.startsWith("¿Realmente")); if (pregunta) { const [antes, despues] = r.reflexion.split(pregunta); p.replaceChildren(antes, crear("strong", "", pregunta), despues); } } }); detalles.append(resumen, cuerpo); detalles.addEventListener("toggle", () => { resumen.textContent = detalles.open ? "Cerrar reflexión" : "📖 Leer reflexión completa"; });
       contenido.append(detalles); articulo.append(contenido); contenedor.append(articulo);
     }
   }

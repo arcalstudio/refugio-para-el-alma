@@ -7,6 +7,22 @@
   const base = script && script.src ? new URL(".", script.src) : new URL(".", document.baseURI);
   const reflexiones = [
   {
+    "id": "un-mundo-tan-grande",
+    "titulo": "Un mundo tan grande",
+    "frase": "Mientras construimos nuestro hogar aquí, no olvidemos nuestro hogar eterno.",
+    "cita": "Juan 14:2–3",
+    "versiculo": "En la casa de mi Padre hay muchas moradas. Voy a prepararles un lugar para que estén conmigo.",
+    "reflexion": "Me detuve a contemplar lo inmensa que es la Tierra y me pregunté por qué los hombres se pelean tanto por ella, pudiendo haber lugar para todos.\n\nEntonces comprendí que la Tierra no se hizo pequeña, sino que la codicia del hombre se hizo demasiado grande.\n\nLo que aquí muchos consideran su mayor tesoro, allá estará debajo de nuestros pies. Y nuestro verdadero tesoro estará delante de nuestros ojos: Dios mismo.\n\nMientras construimos nuestro hogar aquí, no olvidemos nuestro hogar eterno.",
+    "historia": "Dos vecinos discutían por una franja de tierra entre sus casas. Una tarde, uno de ellos llevó dos sillas hasta la cerca. Desde allí, los dos se quedaron mirando cómo el atardecer llenaba de oro el lago entero.",
+    "aliento": "Hoy puedes hacerle un lugar a alguien en tu mesa. A veces basta con acercar una silla.",
+    "temas": [
+      "fe",
+      "esperanza",
+      "gratitud"
+    ],
+    "imagen": "un-mundo-tan-grande.webp"
+  },
+  {
     "id": "la-belleza-que-permanece",
     "titulo": "La belleza que permanece",
     "frase": "La belleza atrae, pero la forma de ser enamora; y son los valores los que hacen que el amor permanezca.",

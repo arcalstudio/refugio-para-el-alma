@@ -6,6 +6,40 @@
   const script = document.currentScript;
   const base = script && script.src ? new URL(".", script.src) : new URL(".", document.baseURI);
   const reflexiones = [
+
+  {
+    "id": "detras-de-cada-persona",
+    "titulo": "Detrás de cada persona",
+    "cita": "Proverbios 16:8",
+    "versiculo": "«Mejor es lo poco con justicia que la muchedumbre de frutos sin derecho».",
+    "frase": "No necesitamos conocer todas las batallas de una persona para tratarla con humanidad.",
+    "temas": [
+      "amor",
+      "justicia"
+    ],
+    "reflexion": "Vemos al trabajador, pero desconocemos su cansancio. Vemos al extranjero, pero ignoramos todo lo que tuvo que dejar atrás. Vemos a quien necesita ayuda, pero desconocemos cuántas veces intentó salir adelante por sí mismo.\n\nDetrás de cada persona hay sacrificios silenciosos, lágrimas que nadie ha visto y batallas que pocos conocen.\n\nY aun así, hay quienes encuentran en la necesidad ajena una oportunidad para enriquecerse.\n\nQué diferente sería el mundo si, antes de preguntarnos cuánto podemos ganar, nos preguntáramos a quién podríamos perjudicar al hacerlo.",
+    "aliento": "No necesitamos conocer todas las batallas de una persona para tratarla con humanidad.",
+    "literal": true,
+    "imagen": "detras-de-cada-persona.jpg",
+    "alt": "Un trabajador con mochila y lonchera espera el autobús al amanecer."
+  },
+  {
+    "id": "sodoma-en-nosotros",
+    "titulo": "¿Cuánto de Sodoma permanece en nosotros?",
+    "cita": "Ezequiel 16:49",
+    "versiculo": "«He aquí que esta fue la maldad de Sodoma tu hermana: soberbia, saciedad de pan, y abundancia de ociosidad tuvieron ella y sus hijas; y no fortaleció la mano del afligido y del menesteroso».",
+    "frase": "¿De qué sirve condenar los pecados de Sodoma si hemos aprendido a convivir con su indiferencia?",
+    "temas": [
+      "amor",
+      "misericordia"
+    ],
+    "reflexion": "¿Cuánto de Sodoma permanece todavía en nuestra sociedad, cuando hay alimento suficiente para tantos y, aun así, millones pasan hambre?\n\nSodoma tenía abundancia de pan, pero escasez de misericordia.\n\nHoy vemos alimentos desperdiciados mientras otros duermen con hambre, viviendas vacías mientras otros duermen en las calles y personas que acumulan riquezas aprovechándose de la necesidad ajena.\n\nNos escandalizamos al conocer la maldad de aquella ciudad, pero pocas veces nos detenemos a examinar nuestro propio corazón.\n\n¿Cuántas veces hemos tenido la oportunidad de ayudar y hemos decidido mirar hacia otro lado?\n\nQuizá sea tiempo de preocuparnos menos por señalar los pecados de aquella generación y comenzar a examinar los nuestros.",
+    "aliento": "¿De qué sirve condenar los pecados de Sodoma si hemos aprendido a convivir con su indiferencia?",
+    "literal": true,
+    "imagen": "sodoma-en-nosotros.jpg",
+    "alt": "Una persona ofrece un trozo de pan a otra junto a una ventana."
+  }
+,
   {
     "id": "conocer-el-cielo-o-conocer-a-dios",
     "titulo": "Conocer el cielo o conocer a Dios",
@@ -381,7 +415,7 @@
       const articulo = crear("article", "tarjeta refugio-nueva"); articulo.id = id;
       articulo.dataset.categorias = r.temas.join(",");
       const img = crear("img"); img.src = new URL("imagenes/" + r.imagen, base).href;
-      img.alt = "Ilustración de " + r.titulo; img.loading = "lazy"; img.decoding = "async";
+      img.alt = r.alt || "Ilustración de " + r.titulo; img.loading = "lazy"; img.decoding = "async";
       articulo.append(img);
       const contenido = crear("div", "contenido");
       contenido.append(crear("h2", "", r.titulo), crear("p", "refugio-nueva-frase", "«" + r.frase + "»"), crear("p", "refugio-nueva-cita", r.cita));
@@ -401,7 +435,7 @@
       const cuerpo = crear("div", "rfc-cuerpo");
       const versiculo = seccion("📖 " + r.cita, r.versiculo, "rfc-versiculo");
       if (!r.literal) versiculo.append(crear("small", "rfc-nota", "Pasaje expresado en palabras sencillas."));
-      cuerpo.append(versiculo, seccion("🕊️ Reflexión", r.reflexion), seccion(r.literal ? "🌱 Una pequeña historia" : "🌱 Una pequeña ilustración", r.historia), seccion("♡ Una palabra de aliento", r.aliento, "rfc-aliento"));
+      cuerpo.append(versiculo, seccion("🕊️ Reflexión", r.reflexion), ...(r.historia ? [seccion(r.literal ? "🌱 Una pequeña historia" : "🌱 Una pequeña ilustración", r.historia)] : []), seccion("♡ Una palabra de aliento", r.aliento, "rfc-aliento"));
       if (r.literal) cuerpo.querySelectorAll("p").forEach(p => { p.style.whiteSpace = "pre-line"; if (p.textContent === r.aliento) p.style.fontWeight = "bold"; if (p.textContent === r.reflexion) { const pregunta = r.reflexion.split(String.fromCharCode(10)).find(t => t.startsWith("¿Realmente")); if (pregunta) { const [antes, despues] = r.reflexion.split(pregunta); p.replaceChildren(antes, crear("strong", "", pregunta), despues); } } }); detalles.append(resumen, cuerpo); detalles.addEventListener("toggle", () => { resumen.textContent = detalles.open ? "Cerrar reflexión" : "📖 Leer reflexión completa"; });
       contenido.append(detalles); articulo.append(contenido); contenedor.append(articulo);
     }
